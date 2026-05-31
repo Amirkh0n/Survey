@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6d28d9" />
+  <meta name="description" content="ShopVerse — a modern online marketplace for electronics, fashion, home, beauty, sports, books and groceries. Best prices, flash sales and fast delivery." />
+  <meta name="keywords" content="online market, ecommerce, shop, electronics, fashion, flash sale, deals" />
+  <meta name="author" content="ShopVerse" />
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:title" content="ShopVerse — Modern Online Market" />
+  <meta property="og:description" content="Shop millions of products at unbeatable prices." />
+  <meta property="og:type" content="website" />
+
+  <title>ShopVerse — Modern Online Market</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "name": "ShopVerse",
+    "description": "Modern online marketplace with the best deals.",
+    "url": "https://shopverse.example.com"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===== Loading Overlay ===== -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader__spinner"></div>
+    <span class="loader__brand">ShopVerse</span>
+  </div>
+
+  <!-- ===== Top announcement bar ===== -->
+  <div class="topbar">
+    <p>🚚 Free shipping on orders over $50 &nbsp;•&nbsp; 🎉 New users get 15% off with code <strong>VERSE15</strong></p>
+  </div>
+
+  <!-- ===== Header / Navigation ===== -->
+  <header class="header" id="header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="#home" class="brand" aria-label="ShopVerse home">
+        <span class="brand__icon">🛍️</span>
+        <span class="brand__name">Shop<span>Verse</span></span>
+      </a>
+
+      <!-- Categories dropdown -->
+      <div class="nav__dropdown" id="catDropdown">
+        <button class="nav__dropdown-btn" id="catDropdownBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="icon-grid"></span> Categories <span class="chevron">▾</span>
+        </button>
+        <ul class="nav__dropdown-menu" id="catDropdownMenu" role="menu"></ul>
+      </div>
+
+      <!-- Search -->
+      <form class="search" id="searchForm" role="search">
+        <input type="search" id="searchInput" class="search__input" placeholder="Search for products, brands and more…" aria-label="Search products" />
+        <button type="submit" class="search__btn" aria-label="Search">🔍</button>
+      </form>
+
+      <!-- Action icons -->
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="icon-theme">🌙</span>
+        </button>
+        <button class="icon-btn" id="wishlistBtn" aria-label="Open wishlist" title="Wishlist">
+          ❤️ <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Open cart" title="Cart">
+          🛒 <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn icon-btn--profile" aria-label="User profile" title="Profile">👤</button>
+      </div>
+    </nav>
+
+    <!-- Mobile search (shown on small screens) -->
+    <form class="search search--mobile" id="searchFormMobile" role="search">
+      <input type="search" id="searchInputMobile" class="search__input" placeholder="Search products…" aria-label="Search products" />
+      <button type="submit" class="search__btn" aria-label="Search">🔍</button>
+    </form>
+  </header>
+
+  <!-- Mobile slide menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__head">
+      <span>Menu</span>
+      <button class="icon-btn" id="mobileMenuClose" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="mobile-menu__nav" id="mobileMenuNav"></nav>
+  </div>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <main>
+    <!-- ===== Hero Section ===== -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <span class="hero__pill">⚡ Mega Season Sale — up to 70% off</span>
+          <h1 class="hero__title">Everything you love,<br /><span class="text-gradient">delivered to your door</span></h1>
+          <p class="hero__subtitle">Discover millions of products across electronics, fashion, home, beauty and more — at prices that make you smile.</p>
+
+          <form class="hero__search" id="heroSearchForm" role="search">
+            <input type="search" id="heroSearchInput" placeholder="What are you shopping for today?" aria-label="Search products" />
+            <button type="submit" class="btn btn--primary">Search</button>
+          </form>
+
+          <div class="hero__cta">
+            <a href="#products" class="btn btn--primary btn--lg">Shop Now</a>
+            <a href="#flash" class="btn btn--ghost btn--lg">View Flash Sale</a>
+          </div>
+
+          <ul class="hero__stats">
+            <li><strong>50K+</strong><span>Products</span></li>
+            <li><strong>1.2M+</strong><span>Happy Buyers</span></li>
+            <li><strong>4.9★</strong><span>Avg. Rating</span></li>
+          </ul>
+        </div>
+
+        <aside class="hero__preview reveal" aria-label="Featured products preview">
+          <div class="hero__card glass hero__card--main">
+            <img src="https://picsum.photos/seed/heroheadphones/600/600" alt="Featured wireless headphones" loading="eager" />
+            <div class="hero__card-body">
+              <span class="badge-discount">-40%</span>
+              <h3>Aura Pro Headphones</h3>
+              <p class="price"><span class="price__now">$179</span> <span class="price__old">$299</span></p>
+            </div>
+          </div>
+          <div class="hero__card glass hero__card--sm hero__card--float">
+            <img src="https://picsum.photos/seed/herowatch/300/300" alt="Smart watch" loading="lazy" />
+            <span>Smart Watch</span>
+          </div>
+          <div class="hero__card glass hero__card--sm hero__card--float2">
+            <img src="https://picsum.photos/seed/herosneaker/300/300" alt="Sneakers" loading="lazy" />
+            <span>Runner Sneakers</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Feature strip ===== -->
+    <section class="features container">
+      <div class="feature reveal"><span>🚚</span><div><h4>Free Delivery</h4><p>On orders over $50</p></div></div>
+      <div class="feature reveal"><span>↩️</span><div><h4>Easy Returns</h4><p>30-day money back</p></div></div>
+      <div class="feature reveal"><span>🔒</span><div><h4>Secure Payment</h4><p>100% protected</p></div></div>
+      <div class="feature reveal"><span>🎧</span><div><h4>24/7 Support</h4><p>Always here to help</p></div></div>
+    </section>
+
+    <!-- ===== Categories Section ===== -->
+    <section class="section container" id="categories">
+      <header class="section__head reveal">
+        <div>
+          <h2 class="section__title">Shop by Category</h2>
+          <p class="section__sub">Browse our most popular collections</p>
+        </div>
+      </header>
+      <div class="categories" id="categoryGrid"></div>
+    </section>
+
+    <!-- ===== Flash Sale Section ===== -->
+    <section class="flash" id="flash">
+      <div class="container">
+        <div class="flash__head reveal">
+          <div>
+            <h2 class="section__title">⚡ Flash Sale</h2>
+            <p class="section__sub">Hurry! Deals end soon</p>
+          </div>
+          <div class="countdown" id="countdown" aria-label="Time remaining">
+            <div class="countdown__box"><span id="cd-hours">00</span><small>Hours</small></div>
+            <div class="countdown__sep">:</div>
+            <div class="countdown__box"><span id="cd-mins">00</span><small>Mins</small></div>
+            <div class="countdown__sep">:</div>
+            <div class="countdown__box"><span id="cd-secs">00</span><small>Secs</small></div>
+          </div>
+        </div>
+        <div class="products-grid" id="flashGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Featured Products + Toolbar ===== -->
+    <section class="section container" id="products">
+      <header class="section__head reveal">
+        <div>
+          <h2 class="section__title">Featured Products</h2>
+          <p class="section__sub" id="resultsInfo">Showing all products</p>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="categoryChips"></div>
+          <label class="sort">
+            <span>Sort:</span>
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <div class="products-grid" id="productGrid"></div>
+      <p class="empty" id="emptyState" hidden>No products match your search. Try another keyword or category.</p>
+    </section>
+
+    <!-- ===== Best Sellers Section ===== -->
+    <section class="section section--alt" id="bestsellers">
+      <div class="container">
+        <header class="section__head reveal">
+          <div>
+            <h2 class="section__title">🔥 Best Sellers</h2>
+            <p class="section__sub">Most loved by our customers</p>
+          </div>
+        </header>
+        <div class="products-grid" id="bestSellerGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Customer Reviews Section ===== -->
+    <section class="section container" id="reviews">
+      <header class="section__head reveal">
+        <div>
+          <h2 class="section__title">What Our Customers Say</h2>
+          <p class="section__sub">Real reviews from real shoppers</p>
+        </div>
+      </header>
+      <div class="reviews" id="reviewsGrid"></div>
+    </section>
+
+    <!-- ===== Newsletter Section ===== -->
+    <section class="newsletter">
+      <div class="container newsletter__inner glass reveal">
+        <div class="newsletter__text">
+          <h2>Get 15% off your first order</h2>
+          <p>Subscribe to our newsletter for exclusive deals, new arrivals and insider-only discounts.</p>
+        </div>
+        <form class="newsletter__form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Email address" required />
+          <button type="submit" class="btn btn--primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" id="contact">
+    <div class="container footer__grid">
+      <div class="footer__col footer__about">
+        <a href="#home" class="brand brand--footer">
+          <span class="brand__icon">🛍️</span>
+          <span class="brand__name">Shop<span>Verse</span></span>
+        </a>
+        <p>Your one-stop modern marketplace. Quality products, unbeatable prices, and delivery you can count on.</p>
+        <div class="socials" aria-label="Social media">
+          <a href="#" aria-label="Facebook" class="social">f</a>
+          <a href="#" aria-label="Twitter" class="social">𝕏</a>
+          <a href="#" aria-label="Instagram" class="social">◎</a>
+          <a href="#" aria-label="YouTube" class="social">▶</a>
+          <a href="#" aria-label="LinkedIn" class="social">in</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#flash">Flash Sale</a></li>
+          <li><a href="#bestsellers">Best Sellers</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact Us</h4>
+        <ul class="footer__contact">
+          <li>📍 24 Market Street, NY 10001</li>
+          <li>📞 +1 (800) 555-0199</li>
+          <li>✉️ support@shopverse.com</li>
+          <li>🕘 Mon–Sat: 9am – 8pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <p>&copy; <span id="year"></span> ShopVerse. All rights reserved.</p>
+      <p class="footer__pay">💳 Visa · Mastercard · PayPal · ApplePay</p>
+    </div>
+  </footer>
+
+  <!-- ===== Cart Drawer ===== -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer__head">
+      <h3>Your Cart</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot">
+      <div class="drawer__total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== Wishlist Drawer ===== -->
+  <aside class="drawer drawer--right" id="wishlistDrawer" aria-hidden="true" aria-label="Wishlist">
+    <div class="drawer__head">
+      <h3>Your Wishlist</h3>
+      <button class="icon-btn" id="wishlistClose" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="drawer__body" id="wishlistItems"></div>
+  </aside>
+
+  <!-- ===== Product Quick View Modal ===== -->
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog glass">
+      <button class="modal__close icon-btn" data-close-modal aria-label="Close">✕</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== Toast notifications ===== -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- ===== Back to top ===== -->
+  <button class="to-top" id="toTop" aria-label="Back to top" hidden>↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
